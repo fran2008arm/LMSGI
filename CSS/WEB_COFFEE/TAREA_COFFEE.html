@@ -4,40 +4,62 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Coffee</title>
     <link rel="stylesheet" href="css/estilo.css">
-
 </head>
 
 <body>
     <header class="cabecera">
         <div class="barra-navegacion contenedor">
             <a href="TAREA_COFFEE.html" class="logotipo">Coffee</a>
-            <nav class="menu-navegacion" >
+            <nav class="menu-navegacion">
                 <ul class="lista-menu">
                     <li><a href="#" class="enlace-menu">Home</a></li>
-                    <li><a href="#" class="enlace-menu">About</a></li>
+                    <!-- 1. Enlace actualizado hacia el id="about" -->
+                    <li><a href="#about" class="enlace-menu">About</a></li>
                     <li><a href="#" class="enlace-menu">Menu</a></li>
                     <li><a href="#" class="enlace-menu">Gallery</a></li>
                     <li><a href="#" class="enlace-menu">Contact</a></li>
                 </ul>
             </nav>
         </div>
+
         <section class="bienvenida contenedor">
             <div class="contenido-bienvenida">
-                <h1 class="titulo-principal">Best Coffee</h1>
-                <h2 class="subtitulo">Make your day great with our special coffee</h2>
-                <p class="descripcion">Welcome to our coffee paradise, Where every bean tells a story and every cup sparks joy</p>
+                <h2 class="subtitulo">Best Coffee</h2>
+                <h1 class="titulo-principal">Make your day great with our special coffee</h1>
+                <p class="descripcion">Welcome to our coffee paradise, where every bean tells a story and every cup sparks joy.</p>
+                
+                <div class="grupo-botones">
+                    <a href="#" class="boton">Order Now</a>
+                    <a href="#" class="boton">Contact Us</a>
+                </div>
             </div>
-            <div class="grupo-botones">
-                <a href="#" class="boton">Order Now</a>
-                <a href="#"class="boton">Contact Us</a>
-            </div>
-            <div>
-                <img src="img/coffee-hero-section.png" alt="Taza de cafe  calinete rodeada de granos">
+
+            <div class="imagen-bienvenida">
+                <img src="img/coffee-hero-section.png" alt="Taza de café caliente rodeada de granos">
             </div>
         </section>
     </header>
+
+    
+    <section id="about" class="about">
+        <div class="about-contenido contenedor">
+            <div class="about-imagen">
+                <img src="img/about-image.jpg" alt="Dos personas disfrutando de una taza de café">
+            </div>
+            
+            <div class="about-texto">
+                <h2 class="about-titulo">About us</h2>
+                <p class="about-descripcion">
+                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Recusandae, 
+                    mollitia voluptatem tempore possimus quibusdam blanditiis aspernatur 
+                    debitis, officia ipsa voluptate fugit quasi iure totam dolores laborum 
+                    saepe dolor eligendi cum.
+                </p>
+            </div>
+        </div>
+    </section>
 </body>
 
 </html>
