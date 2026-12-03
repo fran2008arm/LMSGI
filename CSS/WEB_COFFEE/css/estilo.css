@@ -1,184 +1,221 @@
+/* Importa una fuente externa */
 @import url('https://googleapis.com');
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  margin: 0; /* Elimina el margen exterior por defecto del navegador */
+  padding: 0; /* Elimina el relleno interior por defecto del navegador */
+  box-sizing: border-box; /* Incluye bordes y rellenos dentro del ancho y alto total */
 }
 
 :root {
-  --color-fondo: #3b141c;
-  --color-acento: #f3961c;
-  --color-texto: #ffffff;
-  --color-texto-oscuro: #3b141c;
-  /* Nuevas variables para About us */
-  --color-fondo-claro: #f9f4f4;
-  --color-negro: #000000;
+  --color-fondo: #3b141c; /* Guarda el color granate oscuro para el fondo principal */
+  --color-acento: #f3961c; /* Guarda el color naranja dorado para detalles y botones */
+  --color-texto: #ffffff; /* Guarda el color blanco para textos sobre fondo oscuro */
+  --color-texto-oscuro: #3b141c; /* Guarda el color granate para texto sobre botones claros */
+  --color-fondo-claro: #f9f4f4; /* Guarda el color gris claro para la sección About us */
+  --color-negro: #000000; /* Guarda el color negro para textos sobre fondo claro */
+  --fondo-menu: #252525; /* Guarda el color gris muy oscuro para la sección Our menu */
 }
 
 body {
-  font-family: "Courier New", Courier, monospace;
-  background-color: var(--color-fondo);
-  color: var(--color-texto);
+  font-family: "Courier New", Courier, monospace; /* Define la tipografía monoespaciada de toda la web */
+  background-color: var(--color-fondo); /* Aplica el color de fondo granate */
+  color: var(--color-texto); /* Aplica el color de texto blanco por defecto */
 }
 
 .contenedor {
-  max-width: 1300px;
-  margin: 0 auto;
-  padding: 0 20px;
+  max-width: 1300px; /* Limita el ancho máximo del contenido a 1300 píxeles */
+  margin: 0 auto; /* Centra el bloque horizontalmente en la pantalla */
+  padding: 0 20px; /* Añade espacio interior a izquierda y derecha */
 }
 
-/* =========================================
-   CABECERA Y NAVEGACIÓN
-   ========================================= */
 .cabecera {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+  min-height: 100vh; /* Hace que la cabecera ocupe al menos el 100% del alto de la ventana */
+  display: flex; /* Activa el modelo de caja flexible Flexbox */
+  flex-direction: column; /* Apila los elementos hijos en vertical (uno debajo de otro) */
 }
 
 .barra-navegacion {
-  width: 100%;
-  height: 80px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  width: 100%; /* Ocupa todo el ancho disponible de su contenedor */
+  height: 80px; /* Fija la altura de la barra superior en 80 píxeles */
+  display: flex; /* Activa Flexbox para alinear logotipo y menú */
+  justify-content: space-between; /* Empuja el logotipo a la izquierda y el menú a la derecha */
+  align-items: center; /* Centra verticalmente los elementos dentro de la barra */
 }
 
 .logotipo {
-  font-size: 1.8rem;
-  font-weight: bold;
-  color: var(--color-texto);
-  text-decoration: none;
+  font-size: 1.8rem; /* Aumenta el tamaño de letra de la marca */
+  font-weight: bold; /* Pone el texto en negrita */
+  color: var(--color-texto); /* Aplica color blanco al texto */
+  text-decoration: none; /* Elimina el subrayado azul típico de los enlaces */
 }
 
 .lista-menu {
-  list-style: none;
-  display: flex;
-  gap: 30px;
+  list-style: none; /* Quita los puntos o viñetas de la lista */
+  display: flex; /* Coloca los elementos de la lista en fila horizontal */
+  gap: 30px; /* Deja una separación uniforme de 30 píxeles entre enlaces */
 }
 
 .enlace-menu {
-  color: var(--color-texto);
-  text-decoration: none;
-  font-size: 1rem;
-  transition: color 0.3s ease;
+  color: var(--color-texto); /* Aplica color blanco al enlace */
+  text-decoration: none; /* Quita el subrayado del enlace */
+  font-size: 1rem; /* Establece el tamaño de fuente estándar */
+  transition: color 0.3s ease; /* Suaviza el cambio de color durante 0.3 segundos */
 }
 
 .enlace-menu:hover {
-  color: var(--color-acento);
+  color: var(--color-acento); /* Cambia el texto a naranja al pasar el ratón por encima */
 }
 
-
 .bienvenida {
-  flex: 1;
-  min-height: calc(100vh - 80px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 40px;
-  padding-top: 20px;
-  padding-bottom: 40px;
+  flex: 1; /* Hace que esta sección crezca para llenar el alto sobrante de la cabecera */
+  min-height: calc(100vh - 80px); /* Calcula el alto de pantalla restando la barra superior */
+  display: flex; /* Activa Flexbox para poner texto e imagen en dos columnas */
+  align-items: center; /* Centra ambas columnas verticalmente */
+  justify-content: space-between; /* Separa texto e imagen hacia los lados */
+  gap: 40px; /* Mantiene un espacio mínimo de 40 píxeles entre columnas */
+  padding-top: 20px; /* Añade relleno interior en la parte superior */
+  padding-bottom: 40px; /* Añade relleno interior en la parte inferior */
 }
 
 .contenido-bienvenida {
-  flex: 1;
-  max-width: 600px;
+  flex: 1; /* Permite que el bloque ocupe la mitad del espacio disponible */
+  max-width: 600px; /* Evita que el bloque de texto supere los 600 píxeles de ancho */
 }
 
 .subtitulo {
-  font-family: 'Kaushan Script', cursive;
-  color: var(--color-acento);
-  font-size: 2.2rem;
-  font-weight: normal;
-  margin-bottom: 10px;
+  font-family: 'Kaushan Script', cursive; /* Aplica la tipografía cursiva decorativa */
+  color: var(--color-acento); /* Pinta el subtítulo de color naranja dorado */
+  font-size: 2.2rem; /* Define un tamaño de letra grande */
+  font-weight: normal; /* Evita que la letra cursiva se vea demasiado gruesa */
+  margin-bottom: 10px; /* Deja un espacio de 10 píxeles por debajo */
 }
 
 .titulo-principal {
-  font-size: 2.5rem;
-  font-weight: bold;
-  line-height: 1.2;
-  margin-bottom: 20px;
+  font-size: 2.5rem; /* Define un tamaño muy grande para el titular principal */
+  font-weight: bold; /* Pone el titular en negrita */
+  line-height: 1.2; /* Ajusta la altura entre líneas de texto */
+  margin-bottom: 20px; /* Separa el título del párrafo inferior */
 }
 
 .descripcion {
-  font-size: 1rem;
-  line-height: 1.6;
-  margin-bottom: 35px;
+  font-size: 1rem; /* Establece el tamaño de letra normal */
+  line-height: 1.6; /* Aumenta el espacio entre líneas para facilitar la lectura */
+  margin-bottom: 35px; /* Deja espacio antes de los botones */
 }
 
 .grupo-botones {
-  display: flex;
-  gap: 20px;
+  display: flex; /* Coloca los botones uno al lado del otro */
+  gap: 20px; /* Separa los botones 20 píxeles entre sí */
 }
 
 .boton {
-  display: inline-block;
-  background-color: var(--color-acento);
-  color: var(--color-texto-oscuro);
-  padding: 12px 28px;
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 0.95rem;
-  white-space: nowrap;
-  border: none;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  display: inline-block; /* Permite aplicar márgenes y rellenos sin ocupar toda la línea */
+  background-color: var(--color-acento); /* Pinta el fondo del botón en naranja dorado */
+  color: var(--color-texto-oscuro); /* Pinta el texto del botón en granate oscuro */
+  padding: 12px 28px; /* Añade relleno arriba/abajo (12px) e izquierda/derecha (28px) */
+  border-radius: 50px; /* Redondea las esquinas completamente dando forma ovalada */
+  text-decoration: none; /* Quita el subrayado del enlace */
+  font-weight: bold; /* Pone el texto del botón en negrita */
+  font-size: 0.95rem; /* Hace el texto ligeramente más pequeño que el normal */
+  white-space: nowrap; /* Impide que el texto del botón se divida en dos líneas */
+  border: none; /* Elimina cualquier borde por defecto */
+  transition: background-color 0.3s ease, color 0.3s ease; /* Suaviza el cambio de colores */
 }
 
 .boton:hover {
-  background-color: var(--color-texto);
-  color: var(--color-texto-oscuro);
+  background-color: var(--color-texto); /* Cambia el fondo del botón a blanco al pasar el ratón */
+  color: var(--color-texto-oscuro); /* Mantiene el texto en color granate oscuro */
 }
 
-
 .imagen-bienvenida {
-  flex: 1;
-  display: flex;
-  justify-content: center;
+  flex: 1; /* Ocupa la otra mitad del espacio disponible */
+  display: flex; /* Activa Flexbox para centrar la imagen */
+  justify-content: center; /* Centra la imagen horizontalmente en su mitad */
 }
 
 .imagen-bienvenida img {
-  max-width: 480px;
-  width: 100%;
-  height: auto;
+  max-width: 480px; /* Limita el ancho máximo de la imagen a 480 píxeles */
+  width: 100%; /* Permite que se reduzca si la pantalla es más estrecha */
+  height: auto; /* Ajusta la altura proporcionalmente sin deformar la imagen */
 }
+
 .about {
-  background-color: var(--color-fondo-claro);
-  color: var(--color-negro);
-  padding: 100px 0;
+  background-color: var(--color-fondo-claro); /* Pinta el fondo de la sección en gris claro */
+  color: var(--color-negro); /* Cambia el color del texto a negro */
+  padding: 100px 0; /* Añade 100 píxeles de espacio interior arriba y abajo */
 }
 
 .about-contenido {
-  display: flex;
-  align-items: center;
-  gap: 80px;
+  display: flex; /* Coloca la imagen y el texto en fila horizontal */
+  align-items: center; /* Centra ambos bloques verticalmente */
+  gap: 80px; /* Separa la fotografía del texto con 80 píxeles de distancia */
 }
 
 .about-imagen img {
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
+  width: 400px; /* Fija el ancho de la imagen en 400 píxeles */
+  height: 400px; /* Fija el alto de la imagen en 400 píxeles */
+  border-radius: 50%; /* Recorta la imagen cuadrada en forma de círculo perfecto */
+  object-fit: cover; /* Rellena el círculo sin estirar ni aplastar la fotografía */
+  display: block; /* Elimina el pequeño espacio inferior propio de las imágenes en línea */
 }
 
 .about-texto {
-  flex: 1;
-  text-align: center;
+  flex: 1; /* Ocupa todo el ancho sobrante a la derecha de la foto */
+  text-align: center; /* Centra horizontalmente los textos de este bloque */
 }
 
 .about-titulo {
-  font-size: 1.8rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  margin-bottom: 30px;
+  font-size: 1.8rem; /* Define el tamaño del título de sección */
+  font-weight: bold; /* Pone el título en negrita */
+  text-transform: uppercase; /* Convierte todas las letras a mayúsculas */
+  letter-spacing: 2px; /* Añade 2 píxeles de separación entre cada letra */
+  margin-bottom: 30px; /* Deja 30 píxeles de espacio debajo del título */
 }
 
 .about-descripcion {
-  font-size: 0.95rem;
-  line-height: 2;
-  max-width: 600px;
-  margin: 0 auto;
+  font-size: 0.95rem; /* Establece un tamaño de letra ligeramente menor */
+  line-height: 2; /* Aplica un interlineado doble muy espaciado */
+  max-width: 600px; /* Limita el ancho máximo del párrafo a 600 píxeles */
+  margin: 0 auto; /* Centra el bloque del párrafo horizontalmente */
+}
+
+.menu {
+  background-color: var(--fondo-menu); /* Pinta el fondo de la sección en gris muy oscuro */
+  color: var(--color-texto); /* Cambia el color del texto a blanco */
+  padding: 80px 0; /* Añade 80 píxeles de espacio interior arriba y abajo */
+}
+
+.menu-titulo {
+  font-size: 1.8rem; /* Iguala el tamaño con el título de About us */
+  font-weight: bold; /* Pone el título en negrita */
+  text-align: center; /* Centra el título horizontalmente */
+  text-transform: uppercase; /* Convierte "Our menu" en "OUR MENU" */
+  letter-spacing: 2px; /* Separa las letras 2 píxeles entre sí */
+  margin-bottom: 50px; /* Deja 50 píxeles de separación hasta las tarjetas */
+}
+
+.menu-cards {
+  display: flex; /* Coloca las tres tarjetas una al lado de la otra en fila */
+  justify-content: space-around; /* Reparte el espacio sobrante alrededor de las tarjetas */
+  flex-wrap: wrap; /* Hace que las tarjetas bajen a otra fila si no caben */
+  gap: 30px; /* Mantiene al menos 30 píxeles de separación entre tarjetas */
+}
+
+.card {
+  display: flex; /* Activa Flexbox dentro de cada tarjeta */
+  flex-direction: column; /* Apila imagen, título y descripción en vertical */
+  align-items: center; /* Centra horizontalmente todos los elementos de la tarjeta */
+  text-align: center; /* Centra las líneas de texto */
+  transition: transform 0.3s ease; /* Suaviza el movimiento de subida durante 0.3 segundos */
+}
+
+.card:hover {
+  transform: translateY(-8px); /* Desplaza la tarjeta 8 píxeles hacia arriba al pasar el ratón */
+}
+
+.card img {
+  width: 250px; /* Fija el ancho de cada bebida en 250 píxeles */
+  height: auto; /* Calcula el alto automáticamente para no deformar la imagen */
+  margin-bottom: 20px; /* Deja 20 píxeles de espacio debajo de la imagen */
 }
