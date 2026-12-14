@@ -15,6 +15,8 @@
   --color-fondo-claro: #f9f4f4; /* Guarda el color gris claro para la sección About us */
   --color-negro: #000000; /* Guarda el color negro para textos sobre fondo claro */
   --fondo-menu: #252525; /* Guarda el color gris muy oscuro para la sección Our menu */
+  --gap-galeria: 30px; /* Define la separación uniforme entre las fotos de la galería */
+
 }
 
 body {
@@ -196,6 +198,7 @@ body {
 }
 
 .menu-cards {
+
   display: flex; /* Coloca las tres tarjetas una al lado de la otra en fila */
   justify-content: space-around; /* Reparte el espacio sobrante alrededor de las tarjetas */
   flex-wrap: wrap; /* Hace que las tarjetas bajen a otra fila si no caben */
@@ -203,11 +206,13 @@ body {
 }
 
 .card {
+
   display: flex; /* Activa Flexbox dentro de cada tarjeta */
   flex-direction: column; /* Apila imagen, título y descripción en vertical */
   align-items: center; /* Centra horizontalmente todos los elementos de la tarjeta */
   text-align: center; /* Centra las líneas de texto */
   transition: transform 0.3s ease; /* Suaviza el movimiento de subida durante 0.3 segundos */
+
 }
 
 .card:hover {
@@ -215,7 +220,48 @@ body {
 }
 
 .card img {
+  
   width: 250px; /* Fija el ancho de cada bebida en 250 píxeles */
   height: auto; /* Calcula el alto automáticamente para no deformar la imagen */
   margin-bottom: 20px; /* Deja 20 píxeles de espacio debajo de la imagen */
+}
+/* ===== GALLERY ===== */
+
+.gallery {
+  background-color: var(--color-texto); /* Aplica el fondo blanco (#ffffff) a la sección */
+  color: var(--color-negro); /* Cambia el color del texto a negro (#000000) */
+  padding: 80px 0; /* Añade relleno vertical arriba y abajo igual que en el menú */
+}
+
+.gallery-titulo {
+  font-size: 1.8rem; /* Mantiene el mismo tamaño que los títulos anteriores */
+  font-weight: bold; /* Pone el título en negrita */
+  text-align: center; /* Centra el título horizontalmente */
+  text-transform: uppercase; /* Convierte "Gallery" en "GALLERY" */
+  letter-spacing: 2px; /* Aplica la misma separación entre letras */
+  margin-bottom: 50px; /* Deja espacio entre el título y la cuadrícula de fotos */
+}
+
+.gallery-grid {
+  display: flex; /* Coloca las fotografías en fila */
+  flex-wrap: wrap; /* Permite que las fotos salten a la siguiente fila */
+  gap: var(--gap-galeria); /* Aplica 30px de separación horizontal y vertical */
+}
+
+.gallery-item {
+  width: calc((100% - 2 * var(--gap-galeria)) / 3); /* Calcula el ancho exacto para 3 columnas */
+  overflow: hidden; /* Oculta lo que sobresalga de la imagen al hacer zoom en :hover */
+  border-radius: 8px; /* Suaviza ligeramente las esquinas como en el diseño */
+}
+
+.gallery-item img {
+  width: 100%; /* La imagen ocupa todo el ancho de su contenedor <figure> */
+  aspect-ratio: 3 / 2; /* Fuerza la proporción 3:2 en todas las imágenes */
+  object-fit: cover; /* Recorta la imagen sin deformarla */
+  display: block; /* Elimina el pequeño margen inferior de las imágenes en línea */
+  transition: transform 0.3s ease; /* Suaviza la animación al pasar el ratón */
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08); /* Aumenta ligeramente el tamaño de la foto al pasar el ratón */
 }
